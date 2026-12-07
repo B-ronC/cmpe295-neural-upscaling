@@ -10,3 +10,13 @@ sr-webcam-demo/model/
 # OS
 .DS_Store
 Thumbs.db
+# Datasets, training runs and generated outputs (re-creatable with src/prepare_data.py / train.py)
+data/
+checkpoints/
+weights/exported/
+results/images/
+results/preview/
+
+# Tests are kept locally, not pushed
+tests/
+integration/tests/

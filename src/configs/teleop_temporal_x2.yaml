@@ -1,0 +1,39 @@
+# Temporal model for teleoperation video: temporal_x2 fine-tuned on HIW-500 head-camera triplets
+# (plus Vimeo-90k to keep it general), validated on held-out HIW-500 stereo clips.
+name: teleop_temporal_x2
+description: 'Temporal teleoperation model: recurrent SR fine-tuned on humanoid head-camera video (HIW-500) for stable robot-hand detail.'
+model:
+  arch: recurrent_sr
+  scale: 2
+  init_from: ../weights/temporal_x2.pt
+  kwargs:
+    num_features: 48
+    num_blocks: 6
+data:
+  type: video
+  train_dirs:
+  - ../data/train_video/teleop
+  - ../data/train_video/vimeo
+  eval_video_dir: ../data/test_video/HIW_stereo
+  eval_clips: [clip00_L, clip02_R, clip04_L]
+  eval_max_frames: 10
+  crop_size: 128
+  frames: 3
+  degradation:
+    blur_prob: 0.3
+    blur_sigma: [0.2, 1.2]
+    noise_prob: 0.3
+    noise_sigma: [1.0, 6.0]
+    jpeg_prob: 0.4
+    jpeg_quality: [50, 95]
+    brightness_prob: 0.3
+train:
+  max_steps: 8000
+  batch_size: 8
+  learning_rate: 0.0001
+  warmup_steps: 200
+  eval_steps: 2000
+  logging_steps: 500
+  num_workers: 6
+  seed: 42
+output_dir: ../checkpoints

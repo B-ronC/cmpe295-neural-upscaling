@@ -1,0 +1,39 @@
+# Robot-teleoperation model: real_x2 fine-tuned on HIW-500 humanoid head-camera footage
+# (stereo eyes as separate frames) mixed with DIV2K, under streaming degradations.
+name: teleop_x2
+description: 'Teleoperation model: robust rep_sr fine-tuned on humanoid head-camera footage (HIW-500) under streaming degradations.'
+model:
+  arch: rep_sr
+  scale: 2
+  init_from: ../weights/real_x2.pt
+  kwargs:
+    num_features: 40
+    num_blocks: 6
+data:
+  train_dirs:
+  - ../data/train/teleop_frames
+  - ../data/train/DIV2K_sub
+  eval_hr_dir: ../data/test/HIW/HR
+  eval_degradation: stream   # pick the checkpoint that is best on a degraded teleop stream
+  crop_size: 96
+  repeats: 1
+  cache_images: false
+  degradation:               # between the mild and strong presets: what a compressed WebRTC feed looks like
+    blur_prob: 0.4
+    blur_sigma: [0.2, 1.5]
+    noise_prob: 0.5
+    noise_sigma: [1.0, 8.0]
+    jpeg_prob: 0.6
+    jpeg_quality: [40, 90]
+    brightness_prob: 0.3
+    brightness_range: [0.7, 1.3]
+train:
+  max_steps: 8000
+  batch_size: 32
+  learning_rate: 0.0002
+  warmup_steps: 200
+  eval_steps: 2000
+  logging_steps: 500
+  num_workers: 6
+  seed: 42
+output_dir: ../checkpoints

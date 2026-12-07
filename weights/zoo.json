@@ -1,0 +1,448 @@
+{
+  "version": 1,
+  "metric_notes": {
+    "clean_psnr": "Urban100, bicubic LR (dB)",
+    "stream_psnr": "Urban100, blur+noise+JPEG LR (dB)",
+    "video_flicker": "Vid4 mean |dSR - dGT| (lower is better)",
+    "teleop_stream_psnr": "HIW-500 head-camera stills, blur+noise+JPEG LR (dB)",
+    "teleop_video_psnr": "HIW-500 stereo clips, degraded stream (dB)",
+    "actionnet_video_psnr": "Fourier ActionNet head-camera clips, degraded stream (dB): cross-robot test",
+    "latency": "ms = a + b * input megapixels per call"
+  },
+  "models": [
+    {
+      "name": "balanced_x2",
+      "file": "weights/balanced_x2.pt",
+      "description": "Re-parameterized model: multi-branch training, plain-conv speed. Best quality per ms.",
+      "arch": "rep_sr",
+      "scale": 2,
+      "params": 92372,
+      "recurrent": false,
+      "quality": {
+        "clean_psnr": 30.544,
+        "clean_lpips": 0.0934,
+        "stream_psnr": 25.011,
+        "teleop_clean_psnr": 40.255,
+        "actionnet_clean_psnr": 38.308,
+        "teleop_stream_psnr": 32.676,
+        "actionnet_stream_psnr": 30.783,
+        "teleop_video_psnr": 33.316,
+        "teleop_stereo_gap_db": 0.2438,
+        "actionnet_video_psnr": 30.642,
+        "video_psnr": 31.36,
+        "video_flicker": 6.941,
+        "video_tof": 0.0542
+      },
+      "latency": {
+        "mps": {
+          "a_ms": 0.101,
+          "b_ms_per_mp": 50.334,
+          "points": 6
+        },
+        "cpu": {
+          "a_ms": 0.0,
+          "b_ms_per_mp": 739.576,
+          "points": 4
+        }
+      }
+    },
+    {
+      "name": "balanced_x4",
+      "file": "weights/balanced_x4.pt",
+      "description": "Re-parameterized 4x model.",
+      "arch": "rep_sr",
+      "scale": 4,
+      "params": 105368,
+      "recurrent": false,
+      "quality": {
+        "clean_psnr": 25.054,
+        "clean_lpips": 0.2875,
+        "stream_psnr": 22.941,
+        "teleop_clean_psnr": 34.414,
+        "actionnet_clean_psnr": 31.833,
+        "teleop_stream_psnr": 29.753,
+        "actionnet_stream_psnr": 27.974
+      },
+      "latency": {
+        "mps": {
+          "a_ms": 0.03,
+          "b_ms_per_mp": 66.86,
+          "points": 6
+        },
+        "cpu": {
+          "a_ms": 0.0,
+          "b_ms_per_mp": 785.781,
+          "points": 4
+        }
+      }
+    },
+    {
+      "name": "fast_x2",
+      "file": "weights/fast_x2.pt",
+      "description": "Speed-focused real-time model (default for live stereo VR).",
+      "arch": "fast_sr",
+      "scale": 2,
+      "params": 32236,
+      "recurrent": false,
+      "quality": {
+        "clean_psnr": 30.122,
+        "clean_lpips": 0.1029,
+        "stream_psnr": 24.969,
+        "teleop_clean_psnr": 40.119,
+        "actionnet_clean_psnr": 38.249,
+        "teleop_stream_psnr": 32.561,
+        "actionnet_stream_psnr": 30.678,
+        "teleop_video_psnr": 33.202,
+        "teleop_stereo_gap_db": 0.2378,
+        "actionnet_video_psnr": 30.542,
+        "video_psnr": 30.955,
+        "video_flicker": 7.094,
+        "video_tof": 0.0573
+      },
+      "latency": {
+        "mps": {
+          "a_ms": 0.217,
+          "b_ms_per_mp": 18.432,
+          "points": 6
+        },
+        "cpu": {
+          "a_ms": 0.0,
+          "b_ms_per_mp": 356.57,
+          "points": 4
+        }
+      }
+    },
+    {
+      "name": "fast_x4",
+      "file": "weights/fast_x4.pt",
+      "description": "Speed-focused 4x model.",
+      "arch": "fast_sr",
+      "scale": 4,
+      "params": 42640,
+      "recurrent": false,
+      "quality": {
+        "clean_psnr": 24.778,
+        "clean_lpips": 0.3095,
+        "stream_psnr": 22.801,
+        "teleop_clean_psnr": 34.142,
+        "actionnet_clean_psnr": 31.549,
+        "teleop_stream_psnr": 29.367,
+        "actionnet_stream_psnr": 27.706
+      },
+      "latency": {
+        "mps": {
+          "a_ms": 0.143,
+          "b_ms_per_mp": 33.908,
+          "points": 6
+        },
+        "cpu": {
+          "a_ms": 0.0,
+          "b_ms_per_mp": 403.327,
+          "points": 4
+        }
+      }
+    },
+    {
+      "name": "quality_x2",
+      "file": "weights/quality_x2.pt",
+      "description": "EDSR-baseline-sized model for the best quality (CUDA GPU or offline processing).",
+      "arch": "simple_sr",
+      "scale": 2,
+      "params": 1227340,
+      "recurrent": false,
+      "quality": {
+        "clean_psnr": 30.977,
+        "clean_lpips": 0.0824,
+        "stream_psnr": 25.195,
+        "teleop_clean_psnr": 40.358,
+        "actionnet_clean_psnr": 38.366,
+        "teleop_stream_psnr": 33.228,
+        "actionnet_stream_psnr": 31.184,
+        "teleop_video_psnr": 33.909,
+        "teleop_stereo_gap_db": 0.2712,
+        "actionnet_video_psnr": 31.028,
+        "video_psnr": 31.542,
+        "video_flicker": 6.845,
+        "video_tof": 0.0538
+      },
+      "latency": {
+        "mps": {
+          "a_ms": 0.018,
+          "b_ms_per_mp": 407.51,
+          "points": 6
+        },
+        "cpu": {
+          "a_ms": 0.0,
+          "b_ms_per_mp": 5083.636,
+          "points": 4
+        }
+      }
+    },
+    {
+      "name": "quality_x4",
+      "file": "weights/quality_x4.pt",
+      "description": "EDSR-baseline-sized 4x model.",
+      "arch": "simple_sr",
+      "scale": 4,
+      "params": 1248112,
+      "recurrent": false,
+      "quality": {
+        "clean_psnr": 25.33,
+        "clean_lpips": 0.267,
+        "stream_psnr": 23.115,
+        "teleop_clean_psnr": 34.882,
+        "actionnet_clean_psnr": 32.221,
+        "teleop_stream_psnr": 30.141,
+        "actionnet_stream_psnr": 28.27
+      },
+      "latency": {
+        "mps": {
+          "a_ms": 0.272,
+          "b_ms_per_mp": 426.007,
+          "points": 6
+        },
+        "cpu": {
+          "a_ms": 0.0,
+          "b_ms_per_mp": 5234.126,
+          "points": 4
+        }
+      }
+    },
+    {
+      "name": "real_x2",
+      "file": "weights/real_x2.pt",
+      "description": "Robust model for real teleoperation streams: trained on strong blur, noise, JPEG, lighting.",
+      "arch": "rep_sr",
+      "scale": 2,
+      "params": 92372,
+      "recurrent": false,
+      "quality": {
+        "clean_psnr": 29.297,
+        "clean_lpips": 0.1312,
+        "stream_psnr": 25.642,
+        "teleop_clean_psnr": 37.431,
+        "actionnet_clean_psnr": 35.837,
+        "teleop_stream_psnr": 34.056,
+        "actionnet_stream_psnr": 31.977,
+        "teleop_video_psnr": 34.588,
+        "teleop_stereo_gap_db": 0.3036,
+        "actionnet_video_psnr": 31.789,
+        "video_psnr": 30.299,
+        "video_flicker": 7.715,
+        "video_tof": 0.1081
+      },
+      "latency": {
+        "mps": {
+          "a_ms": 0.213,
+          "b_ms_per_mp": 50.335,
+          "points": 6
+        },
+        "cpu": {
+          "a_ms": 0.0,
+          "b_ms_per_mp": 738.982,
+          "points": 4
+        }
+      }
+    },
+    {
+      "name": "teleop_temporal_x2",
+      "file": "weights/teleop_temporal_x2.pt",
+      "description": "Temporal teleoperation model: recurrent SR fine-tuned on humanoid head-camera video (HIW-500) for stable robot-hand detail.",
+      "arch": "recurrent_sr",
+      "scale": 2,
+      "params": 298764,
+      "recurrent": true,
+      "quality": {
+        "clean_psnr": 30.074,
+        "clean_lpips": 0.1101,
+        "stream_psnr": 25.218,
+        "teleop_clean_psnr": 40.198,
+        "actionnet_clean_psnr": 38.246,
+        "teleop_stream_psnr": 33.401,
+        "actionnet_stream_psnr": 31.362,
+        "teleop_video_psnr": 34.403,
+        "teleop_stereo_gap_db": 0.2975,
+        "actionnet_video_psnr": 31.578,
+        "video_psnr": 31.617,
+        "video_flicker": 6.807,
+        "video_tof": 0.0506
+      },
+      "latency": {
+        "mps": {
+          "a_ms": 0.0,
+          "b_ms_per_mp": 139.745,
+          "points": 6
+        },
+        "cpu": {
+          "a_ms": 0.0,
+          "b_ms_per_mp": 1937.087,
+          "points": 4
+        }
+      }
+    },
+    {
+      "name": "teleop_x2",
+      "file": "weights/teleop_x2.pt",
+      "description": "Teleoperation model: robust rep_sr fine-tuned on humanoid head-camera footage (HIW-500) under streaming degradations.",
+      "arch": "rep_sr",
+      "scale": 2,
+      "params": 92372,
+      "recurrent": false,
+      "quality": {
+        "clean_psnr": 29.599,
+        "clean_lpips": 0.1183,
+        "stream_psnr": 25.603,
+        "teleop_clean_psnr": 38.882,
+        "actionnet_clean_psnr": 36.684,
+        "teleop_stream_psnr": 34.207,
+        "actionnet_stream_psnr": 32.042,
+        "teleop_video_psnr": 34.838,
+        "teleop_stereo_gap_db": 0.3181,
+        "actionnet_video_psnr": 31.854,
+        "video_psnr": 30.703,
+        "video_flicker": 7.41,
+        "video_tof": 0.084
+      },
+      "latency": {
+        "mps": {
+          "a_ms": 0.237,
+          "b_ms_per_mp": 50.294,
+          "points": 6
+        },
+        "cpu": {
+          "a_ms": 0.0,
+          "b_ms_per_mp": 725.8,
+          "points": 4
+        }
+      }
+    },
+    {
+      "name": "temporal_x2",
+      "file": "weights/temporal_x2.pt",
+      "description": "Causal recurrent video model: uses the previous frame and a hidden state for temporal stability.",
+      "arch": "recurrent_sr",
+      "scale": 2,
+      "params": 298764,
+      "recurrent": true,
+      "quality": {
+        "clean_psnr": 30.307,
+        "clean_lpips": 0.1011,
+        "stream_psnr": 25.091,
+        "teleop_clean_psnr": 40.312,
+        "actionnet_clean_psnr": 38.632,
+        "teleop_stream_psnr": 32.97,
+        "actionnet_stream_psnr": 30.999,
+        "teleop_video_psnr": 33.971,
+        "teleop_stereo_gap_db": 0.2739,
+        "actionnet_video_psnr": 31.169,
+        "video_psnr": 31.77,
+        "video_flicker": 6.718,
+        "video_tof": 0.0478
+      },
+      "latency": {
+        "mps": {
+          "a_ms": 0.0,
+          "b_ms_per_mp": 139.742,
+          "points": 6
+        },
+        "cpu": {
+          "a_ms": 0.0,
+          "b_ms_per_mp": 1943.1,
+          "points": 4
+        }
+      }
+    },
+    {
+      "name": "tiny_x2",
+      "file": "weights/tiny_x2.pt",
+      "description": "Smallest model: 90 Hz stereo at high resolution, or CPU-only machines.",
+      "arch": "fast_sr",
+      "scale": 2,
+      "params": 6876,
+      "recurrent": false,
+      "quality": {
+        "clean_psnr": 29.496,
+        "clean_lpips": 0.1146,
+        "stream_psnr": 24.966,
+        "teleop_clean_psnr": 39.674,
+        "actionnet_clean_psnr": 37.938,
+        "teleop_stream_psnr": 32.575,
+        "actionnet_stream_psnr": 30.698,
+        "teleop_video_psnr": 33.217,
+        "teleop_stereo_gap_db": 0.2414,
+        "actionnet_video_psnr": 30.561,
+        "video_psnr": 30.694,
+        "video_flicker": 7.241,
+        "video_tof": 0.0581
+      },
+      "latency": {
+        "mps": {
+          "a_ms": 0.337,
+          "b_ms_per_mp": 8.662,
+          "points": 6
+        },
+        "cpu": {
+          "a_ms": 0.0,
+          "b_ms_per_mp": 167.518,
+          "points": 4
+        }
+      }
+    },
+    {
+      "name": "bicubic_x2",
+      "file": "bicubic_x2",
+      "description": "Traditional bicubic interpolation baseline.",
+      "arch": "bicubic",
+      "scale": 2,
+      "params": 0,
+      "recurrent": false,
+      "quality": {
+        "clean_psnr": 27.072,
+        "clean_lpips": 0.2241,
+        "stream_psnr": 24.544,
+        "teleop_clean_psnr": 36.864,
+        "actionnet_clean_psnr": 34.912,
+        "teleop_stream_psnr": 32.301,
+        "actionnet_stream_psnr": 30.241,
+        "teleop_video_psnr": 32.971,
+        "teleop_stereo_gap_db": 0.2419,
+        "actionnet_video_psnr": 30.114,
+        "video_psnr": 28.747,
+        "video_flicker": 8.53,
+        "video_tof": 0.0663
+      },
+      "latency": {
+        "cpu": {
+          "a_ms": 0.046,
+          "b_ms_per_mp": 1.478,
+          "points": 4
+        }
+      }
+    },
+    {
+      "name": "bicubic_x4",
+      "file": "bicubic_x4",
+      "description": "Traditional bicubic interpolation baseline.",
+      "arch": "bicubic",
+      "scale": 4,
+      "params": 0,
+      "recurrent": false,
+      "quality": {
+        "clean_psnr": 23.24,
+        "clean_lpips": 0.4741,
+        "stream_psnr": 22.34,
+        "teleop_clean_psnr": 31.209,
+        "actionnet_clean_psnr": 28.645,
+        "teleop_stream_psnr": 28.899,
+        "actionnet_stream_psnr": 27.024
+      },
+      "latency": {
+        "cpu": {
+          "a_ms": 0.215,
+          "b_ms_per_mp": 2.332,
+          "points": 4
+        }
+      }
+    }
+  ]
+}

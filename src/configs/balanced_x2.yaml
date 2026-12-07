@@ -1,0 +1,39 @@
+# Re-parameterized model: multi-branch training, plain-conv speed. Best quality per ms.
+name: balanced_x2
+description: 'Re-parameterized model: multi-branch training, plain-conv speed. Best
+  quality per ms.'
+model:
+  arch: rep_sr
+  scale: 2
+  kwargs:
+    num_features: 40
+    num_blocks: 6
+data:
+  train_dirs:
+  - ../data/train/DIV2K_train_sub
+  - ../data/train/DIV2K_sub
+  eval_hr_dir: ../data/test/Set14/HR
+  crop_size: 96
+  repeats: 1
+  cache_images: false
+  degradation:
+    blur_prob: 0.2
+    noise_prob: 0.2
+    noise_sigma:
+    - 1.0
+    - 5.0
+    jpeg_prob: 0.2
+    jpeg_quality:
+    - 70
+    - 95
+    brightness_prob: 0.3
+train:
+  max_steps: 20000
+  batch_size: 32
+  learning_rate: 0.0005
+  warmup_steps: 500
+  eval_steps: 5000
+  logging_steps: 500
+  num_workers: 6
+  seed: 42
+output_dir: ../checkpoints

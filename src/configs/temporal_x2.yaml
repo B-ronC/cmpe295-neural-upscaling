@@ -1,0 +1,42 @@
+# Causal recurrent video model: uses the previous frame and a hidden state for temporal stability.
+name: temporal_x2
+description: 'Causal recurrent video model: uses the previous frame and a hidden state
+  for temporal stability.'
+model:
+  arch: recurrent_sr
+  scale: 2
+  kwargs:
+    num_features: 48
+    num_blocks: 6
+data:
+  type: video
+  train_dirs:
+  - ../data/train_video/vimeo
+  eval_video_dir: ../data/test_video/Vid4
+  eval_clips:
+  - calendar
+  - city
+  eval_max_frames: 10
+  crop_size: 128
+  frames: 3
+  degradation:
+    blur_prob: 0.2
+    noise_prob: 0.2
+    noise_sigma:
+    - 1.0
+    - 5.0
+    jpeg_prob: 0.2
+    jpeg_quality:
+    - 70
+    - 95
+    brightness_prob: 0.3
+train:
+  max_steps: 25000
+  batch_size: 8
+  learning_rate: 0.0003
+  warmup_steps: 500
+  eval_steps: 5000
+  logging_steps: 500
+  num_workers: 6
+  seed: 42
+output_dir: ../checkpoints

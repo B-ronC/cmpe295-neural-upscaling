@@ -1,0 +1,14 @@
+# Model training / inference / evaluation (src/). Python 3.10+.
+# For an NVIDIA GPU install torch from https://pytorch.org (CUDA build) first.
+torch>=2.1
+torchvision>=0.16
+numpy
+opencv-python
+pillow
+scikit-image
+pyyaml
+# optional: ONNX export (python src/export.py --format onnx)
+# onnx
+# onnxruntime
+# optional: robot teleop data (AV1 videos from HIW-500)
+# av
